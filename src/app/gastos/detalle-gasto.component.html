@@ -82,7 +82,11 @@
     </StackLayout>
 
     <Label text="Nombre del gasto" class="font-weight-bold m-t-10"></Label>
-    <TextField [(ngModel)]="nombre" hint="Ej. Renta, despensa, luz" class="input"></TextField>
+    <TextField
+      [(ngModel)]="nombre"
+      hint="Escoge una subcategoría o escribe una"
+      class="input"
+    ></TextField>
 
     <Label text="Monto ($)" class="font-weight-bold m-t-10"></Label>
     <TextField [(ngModel)]="monto" hint="Ej. 500" keyboardType="number" class="input"></TextField>
