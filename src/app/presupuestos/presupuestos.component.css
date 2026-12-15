@@ -1,0 +1,64 @@
+.budget-summary {
+  background-color: #1565c0;
+  border-radius: 12;
+  margin-bottom: 15;
+  padding: 16;
+}
+
+.budget-summary-icon {
+  color: #bbdefb;
+  font-size: 28;
+  margin-right: 14;
+  vertical-align: center;
+}
+
+.budget-summary-label,
+.budget-summary-detail {
+  color: #bbdefb;
+  font-size: 13;
+}
+
+.budget-summary-total {
+  color: #ffffff;
+  font-size: 20;
+  font-weight: bold;
+}
+
+.budget-editor,
+.budget-card {
+  background-color: #ffffff;
+  border-radius: 10;
+  margin-bottom: 12;
+  padding: 16;
+}
+
+.budget-heading,
+.budget-category {
+  color: #263238;
+  font-size: 17;
+  font-weight: bold;
+}
+
+.budget-detail,
+.budget-percentage {
+  color: #607d8b;
+  font-size: 13;
+}
+
+.budget-progress {
+  margin-top: 6;
+  margin-bottom: 6;
+}
+
+.budget-remaining {
+  color: #1565c0;
+  font-size: 14;
+  font-weight: bold;
+}
+
+.budget-empty {
+  color: #607d8b;
+  font-size: 15;
+  margin: 20 5;
+  text-align: center;
+}

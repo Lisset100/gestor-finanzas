@@ -1,0 +1,16 @@
+export const CATEGORIAS_GASTO = [
+  'Vivienda',
+  'Servicios básicos',
+  'Alimentación',
+  'Transporte',
+  'Suscripciones',
+  'Internet y telefonía',
+  'Educación',
+  'Salud',
+  'Cuidado personal',
+  'Ropa y compras',
+  'Mascotas',
+  'Entretenimiento',
+  'Finanzas',
+  'Otra categoría',
+]

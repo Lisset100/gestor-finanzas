@@ -1,0 +1,130 @@
+<ActionBar [title]="esNuevo ? 'Nuevo Gasto' : 'Detalle del Gasto'"></ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-20">
+    <Label text="Selecciona una categoría" class="font-weight-bold m-b-10"></Label>
+    <GridLayout
+      columns="auto, *, auto"
+      class="category-selector"
+      (tap)="toggleCategorias()"
+    >
+      <Image [src]="categoriaActual.icono" class="fas category-selector-icon" col="0"></Image>
+      <Label [text]="categoriaSeleccionada" class="category-selector-label" col="1"></Label>
+      <Image
+        [src]="categoriaAbierta ? 'font://\uf077' : 'font://\uf078'"
+        class="fas category-selector-arrow"
+        col="2"
+      ></Image>
+    </GridLayout>
+
+    <StackLayout *ngIf="categoriaAbierta" class="category-dropdown">
+      <GridLayout columns="*" class="buscador-contenedor">
+        <TextField
+          [(ngModel)]="busquedaCategoria"
+          hint="Buscar categoría"
+          class="buscador-categoria"
+          col="0"
+        ></TextField>
+      </GridLayout>
+
+      <Label
+        *ngIf="categoriasFiltradas.length === 0"
+        text="No se encontraron categorías."
+        class="category-empty"
+      ></Label>
+
+      <ScrollView height="220">
+        <StackLayout>
+          <GridLayout
+            *ngFor="let categoria of categoriasFiltradas"
+            columns="auto, *, auto"
+            class="category-option"
+            [class.category-option-selected]="categoriaSeleccionada === categoria.nombre"
+            (tap)="seleccionarCategoria(categoria)"
+          >
+            <Image [src]="categoria.icono" class="fas category-option-icon" col="0"></Image>
+            <Label [text]="categoria.nombre" class="category-option-label" col="1"></Label>
+            <Image
+              *ngIf="categoriaSeleccionada === categoria.nombre"
+              [src]="iconoSeleccionado"
+              class="fas category-option-check"
+              col="2"
+            ></Image>
+          </GridLayout>
+        </StackLayout>
+      </ScrollView>
+    </StackLayout>
+
+    <StackLayout *ngIf="categoriaSeleccionada === 'Otra categoría'">
+      <Label text="Nombre de la categoría" class="font-weight-bold m-t-10"></Label>
+      <TextField
+        [(ngModel)]="categoriaManual"
+        hint="Ej. Tecnología"
+        class="input"
+        (textChange)="actualizarCategoriaManual()"
+      ></TextField>
+    </StackLayout>
+
+    <StackLayout *ngIf="!esCategoriaPersonalizada">
+      <Label
+        [text]="'Subcategorías de ' + categoriaSeleccionada"
+        class="font-weight-bold m-t-10"
+      ></Label>
+      <WrapLayout orientation="horizontal" class="m-b-10">
+        <Button
+          *ngFor="let sugerencia of sugerencias"
+          [text]="sugerencia"
+          (tap)="seleccionarSugerencia(sugerencia)"
+          class="btn-sugerencia m-r-5 m-b-5"
+          [class.-primary]="nombre === sugerencia"
+        ></Button>
+      </WrapLayout>
+    </StackLayout>
+
+    <Label text="Nombre del gasto" class="font-weight-bold m-t-10"></Label>
+    <TextField [(ngModel)]="nombre" hint="Ej. Renta, despensa, luz" class="input"></TextField>
+
+    <Label text="Monto ($)" class="font-weight-bold m-t-10"></Label>
+    <TextField [(ngModel)]="monto" hint="Ej. 500" keyboardType="number" class="input"></TextField>
+
+    <StackLayout *ngIf="frecuencia === 'mensual'">
+      <Label text="Día de pago (1-31)" class="font-weight-bold m-t-10"></Label>
+      <TextField [(ngModel)]="diaPago" hint="Ej. 15" keyboardType="number" class="input"></TextField>
+    </StackLayout>
+
+    <Label text="Frecuencia" class="font-weight-bold m-t-10"></Label>
+    <WrapLayout orientation="horizontal" class="m-t-5">
+      <Button text="Una vez" (tap)="seleccionarFrecuencia('unica')" class="btn-sugerencia m-r-5 m-b-5" [class.-primary]="frecuencia === 'unica'"></Button>
+      <Button text="Diario" (tap)="seleccionarFrecuencia('diaria')" class="btn-sugerencia m-r-5 m-b-5" [class.-primary]="frecuencia === 'diaria'"></Button>
+      <Button text="Semanal" (tap)="seleccionarFrecuencia('semanal')" class="btn-sugerencia m-r-5 m-b-5" [class.-primary]="frecuencia === 'semanal'"></Button>
+      <Button text="Quincenal" (tap)="seleccionarFrecuencia('quincenal')" class="btn-sugerencia m-r-5 m-b-5" [class.-primary]="frecuencia === 'quincenal'"></Button>
+      <Button text="Mensual" (tap)="seleccionarFrecuencia('mensual')" class="btn-sugerencia m-r-5 m-b-5" [class.-primary]="frecuencia === 'mensual'"></Button>
+    </WrapLayout>
+
+    <StackLayout *ngIf="frecuencia === 'mensual'">
+      <Label text="Mes de inicio" class="font-weight-bold m-t-10"></Label>
+      <GridLayout columns="auto, *, auto" class="m-t-5">
+        <Button text="‹" (tap)="cambiarMesInicio(-1)" class="-outline" col="0"></Button>
+        <Label [text]="etiquetaMesInicio" class="font-weight-bold" horizontalAlignment="center" verticalAlignment="center" col="1"></Label>
+        <Button text="›" (tap)="cambiarMesInicio(1)" class="-outline" col="2"></Button>
+      </GridLayout>
+    </StackLayout>
+
+    <StackLayout *ngIf="frecuencia !== 'mensual'">
+      <Label text="Fecha del movimiento" class="font-weight-bold m-t-10"></Label>
+      <DatePicker [(ngModel)]="fechaSeleccionada"></DatePicker>
+    </StackLayout>
+
+    <Label
+      [text]="frecuencia === 'quincenal'
+        ? 'El monto se contará el día 15 y el último día de cada mes, desde la fecha de inicio.'
+        : 'El monto se contará según la frecuencia seleccionada.'"
+      class="detalle-gasto m-t-5"
+    ></Label>
+
+    <Label *ngIf="mensajeError" [text]="mensajeError" class="text-danger m-t-10"></Label>
+
+    <Button [text]="esNuevo ? 'Guardar Gasto' : 'Guardar cambios'" (tap)="guardar()" class="-primary m-t-20"></Button>
+    <Button *ngIf="!esNuevo" text="Eliminar Gasto" (tap)="eliminar()" class="-outline m-t-10"></Button>
+  </StackLayout>
+</ScrollView>

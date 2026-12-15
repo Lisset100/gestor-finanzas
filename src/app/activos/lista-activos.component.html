@@ -1,0 +1,56 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *, auto">
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()" col="0"></Label>
+    <Label class="action-bar-title" text="Mis Activos" col="1"></Label>
+    <Label
+      class="fas p-r-15"
+      text="&#xf067;"
+      [nsRouterLink]="['/activos/detalle', 0]"
+      col="2"
+    ></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page__content p-15">
+    <GridLayout columns="auto, *" class="asset-summary">
+      <Label class="fas asset-summary-icon" text="&#xf51e;" col="0"></Label>
+      <StackLayout col="1">
+        <Label text="Aportes a activos" class="asset-summary-label"></Label>
+        <Label
+          [text]="'Total al mes: $' + totalMensual.toFixed(2)"
+          class="asset-summary-total"
+        ></Label>
+        <Label
+          [text]="'Total histórico: $' + totalHistorico.toFixed(2)"
+          class="asset-summary-detail"
+        ></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <Label
+      *ngIf="activos.length === 0"
+      text="Aún no tienes activos registrados. Toca + para agregar uno."
+      class="asset-empty"
+    ></Label>
+
+    <StackLayout
+      *ngFor="let activo of activos"
+      [nsRouterLink]="['/activos/detalle', activo.id]"
+      class="asset-item"
+    >
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="activo.nombre" class="asset-name"></Label>
+          <Label [text]="activo.tipo + ' • Actualizado: ' + formatearFecha(activo.fechaActualizacion)" class="asset-detail"></Label>
+          <Label
+            [text]="'Depósito: $' + activo.montoInvertido.toFixed(2) + ' • ' + etiquetaDeposito(activo)"
+            class="asset-detail"
+          ></Label>
+        </StackLayout>
+        <Label [text]="'$' + activo.valorActual.toFixed(2)" col="1" class="asset-value"></Label>
+      </GridLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

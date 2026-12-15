@@ -1,0 +1,140 @@
+<ActionBar [title]="esNuevo ? 'Nuevo Activo' : 'Editar Activo'"></ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-20">
+    <Label text="Tipo de activo" class="font-weight-bold m-t-10"></Label>
+    <WrapLayout orientation="horizontal" class="m-t-5">
+      <Button
+        *ngFor="let opcion of tipos"
+        [text]="opcion"
+        (tap)="seleccionarTipo(opcion)"
+        [isEnabled]="esNuevo"
+        class="btn-sugerencia m-r-5 m-b-5"
+        [class.-primary]="tipo === opcion"
+      ></Button>
+    </WrapLayout>
+
+    <Label text="Nombre del activo" class="font-weight-bold m-t-10"></Label>
+    <TextField
+      [(ngModel)]="nombre"
+      [hint]="tipo === 'Otro' ? 'Escribe el nombre del activo' : 'Puedes editar el nombre del activo'"
+      [isEnabled]="esNuevo"
+      class="input"
+    ></TextField>
+
+    <Label text="Monto por depósito ($)" class="font-weight-bold m-t-10"></Label>
+    <TextField
+      [(ngModel)]="montoInvertido"
+      hint="Ej. 500"
+      keyboardType="number"
+      [isEnabled]="esNuevo"
+      class="input"
+    ></TextField>
+
+    <Label text="Frecuencia del depósito" class="font-weight-bold m-t-10"></Label>
+    <WrapLayout orientation="horizontal" class="m-t-5">
+      <Button
+        text="Una vez"
+        (tap)="seleccionarFrecuencia('unica')"
+        [isEnabled]="esNuevo"
+        class="btn-sugerencia m-r-5 m-b-5"
+        [class.-primary]="frecuencia === 'unica'"
+      ></Button>
+      <Button
+        text="Diario"
+        (tap)="seleccionarFrecuencia('diaria')"
+        [isEnabled]="esNuevo"
+        class="btn-sugerencia m-r-5 m-b-5"
+        [class.-primary]="frecuencia === 'diaria'"
+      ></Button>
+      <Button
+        text="Semanal"
+        (tap)="seleccionarFrecuencia('semanal')"
+        [isEnabled]="esNuevo"
+        class="btn-sugerencia m-r-5 m-b-5"
+        [class.-primary]="frecuencia === 'semanal'"
+      ></Button>
+      <Button
+        text="Quincenal"
+        (tap)="seleccionarFrecuencia('quincenal')"
+        [isEnabled]="esNuevo"
+        class="btn-sugerencia m-r-5 m-b-5"
+        [class.-primary]="frecuencia === 'quincenal'"
+      ></Button>
+      <Button
+        text="Mensual"
+        (tap)="seleccionarFrecuencia('mensual')"
+        [isEnabled]="esNuevo"
+        class="btn-sugerencia m-r-5 m-b-5"
+        [class.-primary]="frecuencia === 'mensual'"
+      ></Button>
+    </WrapLayout>
+
+    <Label
+      *ngIf="frecuencia === 'quincenal'"
+      text="El depósito se contará el día 15 y el último día de cada mes, desde la fecha de inicio."
+      class="detalle-gasto m-t-5"
+    ></Label>
+
+    <StackLayout *ngIf="frecuencia === 'mensual'">
+      <Label text="Mes de inicio del depósito" class="font-weight-bold m-t-10"></Label>
+      <GridLayout columns="auto, *, auto" class="m-t-5">
+        <Button
+          text="‹"
+          (tap)="cambiarMesDeposito(-1)"
+          [isEnabled]="esNuevo"
+          class="-outline"
+          col="0"
+        ></Button>
+        <Label
+          [text]="etiquetaMesDeposito"
+          class="font-weight-bold"
+          horizontalAlignment="center"
+          verticalAlignment="center"
+          col="1"
+        ></Label>
+        <Button
+          text="›"
+          (tap)="cambiarMesDeposito(1)"
+          [isEnabled]="esNuevo"
+          class="-outline"
+          col="2"
+        ></Button>
+      </GridLayout>
+    </StackLayout>
+
+    <StackLayout *ngIf="frecuencia !== 'mensual'">
+      <Label text="Fecha del depósito" class="font-weight-bold m-t-10"></Label>
+      <DatePicker [(ngModel)]="fechaDeposito" [isEnabled]="esNuevo"></DatePicker>
+    </StackLayout>
+
+    <Label text="Valor actual ($)" class="font-weight-bold m-t-10"></Label>
+    <TextField
+      [(ngModel)]="valorActual"
+      hint="Ej. 10500"
+      keyboardType="number"
+      class="input"
+    ></TextField>
+
+    <Label text="Fecha de actualización del valor actual" class="font-weight-bold m-t-10"></Label>
+    <DatePicker [(ngModel)]="fechaActualizacion"></DatePicker>
+
+    <Label
+      *ngIf="mensajeError"
+      [text]="mensajeError"
+      class="text-danger m-t-10"
+    ></Label>
+
+    <Button
+      [text]="esNuevo ? 'Guardar Activo' : 'Actualizar Activo'"
+      (tap)="guardar()"
+      class="-primary m-t-20"
+    ></Button>
+    <Button
+      *ngIf="!esNuevo"
+      text="Eliminar Activo"
+      (tap)="eliminar()"
+      class="-outline m-t-10"
+    ></Button>
+  </StackLayout>
+</ScrollView>

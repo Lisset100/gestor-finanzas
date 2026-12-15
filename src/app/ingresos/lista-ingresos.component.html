@@ -1,0 +1,45 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *, auto">
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()" col="0"></Label>
+    <Label class="action-bar-title" text="Mis Ingresos" col="1"></Label>
+    <Label
+      class="fas p-r-15"
+      text="&#xf067;"
+      [nsRouterLink]="['/ingresos/detalle', 0]"
+      col="2"
+    ></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page__content p-15">
+    <GridLayout columns="auto, *" class="tarjeta-resumen">
+      <Label class="fas ingresos-summary-icon" text="&#xf4c0;" col="0"></Label>
+      <StackLayout col="1">
+        <Label [text]="etiquetaPlataforma" class="subtitulo-plataforma"></Label>
+        <Label [text]="'Total al mes: $' + totalMensual" class="total-texto"></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <Label
+      *ngIf="ingresos.length === 0"
+      text="Aún no tienes ingresos registrados. Toca + para agregar uno."
+      class="income-empty"
+    ></Label>
+
+    <StackLayout
+      *ngFor="let ingreso of ingresos"
+      [nsRouterLink]="['/ingresos/detalle', ingreso.id]"
+      class="item-gasto"
+    >
+      <GridLayout columns="*, auto">
+        <StackLayout col="0">
+          <Label [text]="ingreso.concepto" class="nombre-gasto"></Label>
+          <Label [text]="formatearFecha(ingreso.fecha, ingreso.frecuencia) + ' • ' + etiquetaFrecuencia(ingreso.frecuencia)" class="detalle-gasto"></Label>
+        </StackLayout>
+        <Label [text]="'$' + ingreso.monto" col="1" class="monto-gasto"></Label>
+      </GridLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

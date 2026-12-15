@@ -1,0 +1,42 @@
+.tarjeta-resumen {
+    background-color: #ff3b30;
+    border-radius: 14;
+    padding: 18;
+    margin-bottom: 16;
+}
+.gastos-summary-icon {
+    color: #ffe1df;
+    font-size: 28;
+    margin-right: 14;
+    vertical-align: center;
+}
+.subtitulo-plataforma {
+    color: #ffe1df;
+    font-size: 13;
+}
+.total-texto {
+    color: #ffffff;
+    font-size: 22;
+    font-weight: bold;
+}
+.item-gasto {
+    background-color: #f9f9fb;
+    border-radius: 12;
+    padding: 14;
+    margin-bottom: 10;
+}
+.nombre-gasto {
+    font-size: 16;
+    font-weight: 600;
+    color: #000000;
+}
+.detalle-gasto {
+    font-size: 12;
+    color: #8e8e93;
+}
+.monto-gasto {
+    font-size: 18;
+    font-weight: bold;
+    color: #d32f2f;
+    vertical-align: center;
+}

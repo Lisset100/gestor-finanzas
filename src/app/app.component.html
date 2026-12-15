@@ -14,38 +14,58 @@
           [class.-selected]="isComponentSelected('/home')"
           (tap)="onNavItemTap('/home')"
         >
-          <Label col="0" text="&#xf015;" class="nt-icon fas"></Label>
-          <Label col="1" text="Home" class="p-r-10"></Label>
+          <Label col="0" text="&#xf201;" class="nt-icon fas"></Label>
+          <Label col="1" text="Resumen" class="p-r-10"></Label>
         </GridLayout>
 
         <GridLayout
           columns="auto, *"
           class="nt-drawer__list-item"
-          [class.-selected]="isComponentSelected('/browse')"
-          (tap)="onNavItemTap('/browse')"
+          [class.-selected]="isComponentSelected('/gastos')"
+          (tap)="onNavItemTap('/gastos')"
         >
-          <Label col="0" text="&#xf1ea;" class="nt-icon far"></Label>
-          <Label col="1" text="Browse" class="p-r-10"></Label>
+          <Label col="0" text="&#xf555;" class="nt-icon fas"></Label>
+          <Label col="1" text="Mis Gastos" class="p-r-10"></Label>
         </GridLayout>
 
         <GridLayout
           columns="auto, *"
           class="nt-drawer__list-item"
-          [class.-selected]="isComponentSelected('/search')"
-          (tap)="onNavItemTap('/search')"
+          [class.-selected]="isComponentSelected('/ingresos')"
+          (tap)="onNavItemTap('/ingresos')"
         >
-          <Label col="0" text="&#xf002;" class="nt-icon fas"></Label>
-          <Label col="1" text="Search" class="p-r-10"></Label>
+          <Label col="0" text="&#xf4c0;" class="nt-icon fas"></Label>
+          <Label col="1" text="Mis Ingresos" class="p-r-10"></Label>
         </GridLayout>
 
         <GridLayout
           columns="auto, *"
           class="nt-drawer__list-item"
-          [class.-selected]="isComponentSelected('/featured')"
-          (tap)="onNavItemTap('/featured')"
+          [class.-selected]="isComponentSelected('/activos')"
+          (tap)="onNavItemTap('/activos')"
         >
-          <Label col="0" text="&#xf005;" class="nt-icon fas"></Label>
-          <Label col="1" text="Featured" class="p-r-10"></Label>
+          <Label col="0" text="&#xf51e;" class="nt-icon fas"></Label>
+          <Label col="1" text="Mis Activos" class="p-r-10"></Label>
+        </GridLayout>
+
+        <GridLayout
+          columns="auto, *"
+          class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/presupuestos')"
+          (tap)="onNavItemTap('/presupuestos')"
+        >
+          <Label col="0" text="&#xf200;" class="nt-icon fas"></Label>
+          <Label col="1" text="Presupuestos" class="p-r-10"></Label>
+        </GridLayout>
+
+        <GridLayout
+          columns="auto, *"
+          class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/reportes')"
+          (tap)="onNavItemTap('/reportes')"
+        >
+          <Label col="0" text="&#xf080;" class="nt-icon fas"></Label>
+          <Label col="1" text="Reportes" class="p-r-10"></Label>
         </GridLayout>
 
         <StackLayout class="hr"></StackLayout>

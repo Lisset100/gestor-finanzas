@@ -1,0 +1,67 @@
+.dashboard-card {
+  background-color: #ffffff;
+  border-radius: 12;
+  margin-bottom: 15;
+  padding: 16;
+}
+
+.month-picker {
+  background-color: #ffffff;
+  border-radius: 12;
+  margin-bottom: 15;
+  padding: 8;
+}
+
+.period-toggle {
+  margin-bottom: 10;
+}
+
+.month-arrow {
+  color: #1976d2;
+  font-size: 15;
+  horizontal-align: center;
+  vertical-align: center;
+}
+
+.month-label {
+  color: #263238;
+  font-size: 17;
+  font-weight: bold;
+  horizontal-align: center;
+  text-transform: capitalize;
+}
+
+.dashboard-section-title {
+  color: #263238;
+  font-size: 19;
+  font-weight: bold;
+  margin-bottom: 6;
+}
+
+.dashboard-amount {
+  color: #1976d2;
+  font-size: 27;
+  font-weight: bold;
+  margin-bottom: 8;
+}
+
+.dashboard-hint {
+  color: #607d8b;
+  font-size: 13;
+}
+
+.gastos-card .dashboard-amount {
+  color: #c62828;
+}
+
+.ingresos-card .dashboard-amount {
+  color: #2e7d32;
+}
+
+.activos-card .dashboard-amount {
+  color: #6a1b9a;
+}
+
+.balance-card .dashboard-amount {
+  color: #1976d2;
+}

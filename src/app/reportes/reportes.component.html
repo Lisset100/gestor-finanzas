@@ -1,0 +1,90 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()" col="0"></Label>
+    <Label class="action-bar-title" text="Historial y reportes" col="1"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page__content p-15">
+    <StackLayout class="report-card">
+      <Label text="Comparación mensual" class="report-heading"></Label>
+      <GridLayout columns="50, *, 50" class="report-month-picker">
+        <Label class="fas report-month-arrow" text="&#xf053;" col="0" (tap)="cambiarMes(-1)"></Label>
+        <Label [text]="mesActual" class="report-month-label" col="1"></Label>
+        <Label class="fas report-month-arrow" text="&#xf054;" col="2" (tap)="cambiarMes(1)"></Label>
+      </GridLayout>
+
+      <GridLayout columns="auto, *, auto, *" class="report-legend">
+        <Label text="■" class="legend-income" col="0"></Label>
+        <Label text="Ingresos" class="legend-label" col="1"></Label>
+        <Label text="■" class="legend-expense" col="2"></Label>
+        <Label text="Gastos" class="legend-label" col="3"></Label>
+      </GridLayout>
+
+      <StackLayout *ngFor="let mes of historial" class="history-month">
+        <Label [text]="mes.etiqueta" class="history-month-label"></Label>
+        <GridLayout columns="44, *, 80" class="history-line">
+          <Label text="Ing." class="history-kind" col="0"></Label>
+          <GridLayout col="1" class="history-track">
+            <StackLayout
+              class="history-bar history-income"
+              [width]="anchoBarra(mes.ingresos, maximoHistorial)"
+            ></StackLayout>
+          </GridLayout>
+          <Label [text]="'$' + mes.ingresos.toFixed(2)" class="history-value" col="2"></Label>
+        </GridLayout>
+        <GridLayout columns="44, *, 80" class="history-line">
+          <Label text="Gast." class="history-kind" col="0"></Label>
+          <GridLayout col="1" class="history-track">
+            <StackLayout
+              class="history-bar history-expense"
+              [width]="anchoBarra(mes.gastos, maximoHistorial)"
+            ></StackLayout>
+          </GridLayout>
+          <Label [text]="'$' + mes.gastos.toFixed(2)" class="history-value" col="2"></Label>
+        </GridLayout>
+      </StackLayout>
+    </StackLayout>
+
+    <StackLayout class="report-card">
+      <Label text="Gastos por categoría" class="report-heading"></Label>
+      <Label [text]="'Total de ' + mesActual" class="report-subheading"></Label>
+
+      <Label
+        *ngIf="categorias.length === 0"
+        text="No hay gastos registrados en este mes."
+        class="report-empty"
+      ></Label>
+
+      <StackLayout *ngFor="let categoria of categorias" class="category-row">
+        <GridLayout columns="*, auto">
+          <Label [text]="categoria.nombre" class="category-name" col="0"></Label>
+          <Label [text]="'$' + categoria.total.toFixed(2)" class="category-total" col="1"></Label>
+        </GridLayout>
+        <GridLayout class="category-track">
+          <StackLayout
+            class="category-bar"
+            [width]="anchoBarra(categoria.total, maximoCategoria)"
+          ></StackLayout>
+        </GridLayout>
+      </StackLayout>
+    </StackLayout>
+
+    <StackLayout class="report-card export-card">
+      <Label text="Respaldo de datos" class="report-heading"></Label>
+      <Label
+        text="Genera un CSV con tus gastos, ingresos, activos y presupuestos para compartirlo o abrirlo en una hoja de cálculo."
+        class="report-description"
+        textWrap="true"
+      ></Label>
+      <Button
+        [text]="exportando ? 'Preparando archivo...' : 'Exportar y compartir CSV'"
+        [isEnabled]="!exportando"
+        (tap)="exportarCsv()"
+        class="-primary m-t-10"
+      ></Button>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

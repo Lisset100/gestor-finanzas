@@ -1,0 +1,105 @@
+<ActionBar class="action-bar">
+  <NavigationButton visibility="hidden"></NavigationButton>
+  <GridLayout columns="50, *">
+    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()" col="0"></Label>
+    <Label class="action-bar-title" text="Presupuestos" col="1"></Label>
+  </GridLayout>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="page__content p-15">
+    <GridLayout columns="auto, *" class="budget-summary">
+      <Label class="fas budget-summary-icon" text="&#xf200;" col="0"></Label>
+      <StackLayout col="1">
+        <Label [text]="'Presupuesto de ' + mesActual" class="budget-summary-label"></Label>
+        <Label
+          [text]="'Asignado: $' + totalPresupuestado.toFixed(2)"
+          class="budget-summary-total"
+        ></Label>
+        <Label
+          [text]="'Gastado en categorías presupuestadas: $' + totalGastado.toFixed(2)"
+          class="budget-summary-detail"
+        ></Label>
+      </StackLayout>
+    </GridLayout>
+
+    <StackLayout class="budget-editor">
+      <Label text="Presupuesto mensual" class="budget-heading"></Label>
+      <Label text="Selecciona una categoría" class="font-weight-bold m-t-10"></Label>
+      <WrapLayout orientation="horizontal" class="m-t-5">
+        <Button
+          *ngFor="let categoria of categoriasDisponibles"
+          [text]="categoria"
+          (tap)="seleccionarCategoria(categoria)"
+          class="btn-sugerencia m-r-5 m-b-5"
+          [class.-primary]="categoriaSeleccionada === categoria"
+        ></Button>
+      </WrapLayout>
+
+      <StackLayout *ngIf="esCategoriaPersonalizada">
+        <Label text="Nombre de la categoría" class="font-weight-bold m-t-5"></Label>
+        <TextField
+          [(ngModel)]="categoriaManual"
+          hint="Ej. Tecnología"
+          class="input"
+        ></TextField>
+      </StackLayout>
+
+      <Label text="Límite mensual ($)" class="font-weight-bold m-t-10"></Label>
+      <TextField
+        [(ngModel)]="limiteMensual"
+        hint="Ej. 3000"
+        keyboardType="number"
+        class="input"
+      ></TextField>
+      <Label
+        *ngIf="mensajeError"
+        [text]="mensajeError"
+        class="text-danger m-t-10"
+      ></Label>
+      <Button
+        [text]="textoBotonGuardar"
+        (tap)="guardarPresupuesto()"
+        class="-primary m-t-10"
+      ></Button>
+    </StackLayout>
+
+    <Label
+      *ngIf="presupuestos.length === 0"
+      text="Aún no tienes presupuestos. Selecciona una categoría y establece un límite mensual."
+      class="budget-empty"
+    ></Label>
+
+    <StackLayout
+      *ngFor="let presupuesto of presupuestos"
+      class="budget-card"
+    >
+      <GridLayout columns="*, auto">
+        <Label [text]="presupuesto.categoria" class="budget-category" col="0"></Label>
+        <Label
+          [text]="porcentajeTexto(presupuesto)"
+          class="budget-percentage"
+          col="1"
+        ></Label>
+      </GridLayout>
+      <Label
+        [text]="'Gastado: $' + presupuesto.gastado.toFixed(2) + ' de $' + presupuesto.limiteMensual.toFixed(2)"
+        class="budget-detail"
+      ></Label>
+      <Progress [value]="presupuesto.porcentaje" [maxValue]="100" class="budget-progress"></Progress>
+      <Label [text]="textoDisponible(presupuesto)" class="budget-remaining"></Label>
+      <WrapLayout orientation="horizontal" class="m-t-5">
+        <Button
+          text="Editar"
+          (tap)="editarPresupuesto(presupuesto)"
+          class="-outline m-r-5"
+        ></Button>
+        <Button
+          text="Eliminar"
+          (tap)="eliminarPresupuesto(presupuesto.categoria)"
+          class="-outline"
+        ></Button>
+      </WrapLayout>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

@@ -1,13 +1,65 @@
 <ActionBar class="action-bar">
   <NavigationButton visibility="hidden"></NavigationButton>
   <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Home" colSpan="2"></Label>
-
     <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
+    <Label class="action-bar-title" text="Resumen" col="1"></Label>
   </GridLayout>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf015;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<ScrollView>
+  <StackLayout class="page__content p-15">
+    <GridLayout columns="*, *, *" class="period-toggle">
+      <Button
+        text="Diario"
+        (tap)="cambiarModo('dia')"
+        [class.-primary]="modoResumen === 'dia'"
+        col="0"
+      ></Button>
+      <Button
+        text="Semanal"
+        (tap)="cambiarModo('semana')"
+        [class.-primary]="modoResumen === 'semana'"
+        col="1"
+      ></Button>
+      <Button
+        text="Mensual"
+        (tap)="cambiarModo('mes')"
+        [class.-primary]="modoResumen === 'mes'"
+        col="2"
+      ></Button>
+    </GridLayout>
+
+    <GridLayout columns="50, *, 50" class="month-picker">
+      <Label class="fas month-arrow" text="&#xf053;" col="0" (tap)="cambiarPeriodo(-1)"></Label>
+      <Label [text]="etiquetaPeriodo" class="month-label" col="1"></Label>
+      <Label class="fas month-arrow" text="&#xf054;" col="2" (tap)="cambiarPeriodo(1)"></Label>
+    </GridLayout>
+
+    <StackLayout [nsRouterLink]="['/gastos']" class="dashboard-card gastos-card">
+      <Label text="Gastos" class="dashboard-section-title"></Label>
+      <Label [text]="'$' + totalGastos.toFixed(2)" class="dashboard-amount"></Label>
+      <Label text="Ver mis gastos" class="dashboard-hint"></Label>
+    </StackLayout>
+
+    <StackLayout [nsRouterLink]="['/ingresos']" class="dashboard-card ingresos-card">
+      <Label text="Ingresos" class="dashboard-section-title"></Label>
+      <Label [text]="'$' + totalIngresos.toFixed(2)" class="dashboard-amount"></Label>
+      <Label text="Ver mis ingresos" class="dashboard-hint"></Label>
+    </StackLayout>
+
+    <StackLayout [nsRouterLink]="['/activos']" class="dashboard-card activos-card">
+      <Label text="Activos" class="dashboard-section-title"></Label>
+      <Label [text]="'$' + totalActivos.toFixed(2)" class="dashboard-amount"></Label>
+      <Label text="Valor actual de ahorros e inversiones" class="dashboard-hint"></Label>
+    </StackLayout>
+
+    <StackLayout class="dashboard-card balance-card">
+      <Label text="Balance" class="dashboard-section-title"></Label>
+      <Label
+        [text]="'$' + balance.toFixed(2)"
+        class="dashboard-amount"
+      ></Label>
+      <Label text="Ingresos menos gastos y depósitos a activos" class="dashboard-hint"></Label>
+    </StackLayout>
+  </StackLayout>
+</ScrollView>

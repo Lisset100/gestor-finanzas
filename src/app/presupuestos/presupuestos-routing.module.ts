@@ -1,13 +1,12 @@
 import { NgModule } from '@angular/core'
 import { Routes } from '@angular/router'
 import { NativeScriptRouterModule } from '@nativescript/angular'
+import { PresupuestosComponent } from './presupuestos.component'
 
-import { FeaturedComponent } from './featured.component'
-
-const routes: Routes = [{ path: '', component: FeaturedComponent }]
+const routes: Routes = [{ path: '', component: PresupuestosComponent }]
 
 @NgModule({
   imports: [NativeScriptRouterModule.forChild(routes)],
   exports: [NativeScriptRouterModule],
 })
-export class FeaturedRoutingModule {}
+export class PresupuestosRoutingModule {}

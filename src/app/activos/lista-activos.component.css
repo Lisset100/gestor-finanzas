@@ -1,0 +1,57 @@
+.asset-summary {
+  background-color: #6a1b9a;
+  border-radius: 12;
+  margin-bottom: 15;
+  padding: 16;
+}
+
+.asset-summary-icon {
+  color: #e1bee7;
+  font-size: 28;
+  margin-right: 14;
+  vertical-align: center;
+}
+
+.asset-summary-label,
+.asset-summary-detail {
+  color: #e1bee7;
+  font-size: 13;
+}
+
+.asset-summary-total {
+  color: #ffffff;
+  font-size: 24;
+  font-weight: bold;
+}
+
+.asset-item {
+  background-color: #ffffff;
+  border-radius: 10;
+  margin-bottom: 10;
+  padding: 16;
+}
+
+.asset-name {
+  color: #263238;
+  font-size: 16;
+  font-weight: bold;
+}
+
+.asset-detail {
+  color: #607d8b;
+  font-size: 12;
+}
+
+.asset-value {
+  color: #6a1b9a;
+  font-size: 18;
+  font-weight: bold;
+  vertical-align: center;
+}
+
+.asset-empty {
+  color: #607d8b;
+  font-size: 15;
+  margin-top: 20;
+  text-align: center;
+}

@@ -1,0 +1,141 @@
+.report-card {
+  background-color: #ffffff;
+  border-radius: 10;
+  margin-bottom: 14;
+  padding: 16;
+}
+
+.report-heading {
+  color: #263238;
+  font-size: 18;
+  font-weight: bold;
+}
+
+.report-subheading,
+.report-description {
+  color: #607d8b;
+  font-size: 13;
+  margin-top: 5;
+}
+
+.report-month-picker {
+  margin-top: 8;
+  margin-bottom: 8;
+}
+
+.report-month-arrow {
+  color: #1565c0;
+  font-size: 14;
+  padding: 10;
+  text-align: center;
+}
+
+.report-month-label {
+  color: #37474f;
+  font-size: 15;
+  font-weight: bold;
+  text-align: center;
+  vertical-align: center;
+}
+
+.report-legend {
+  margin-bottom: 8;
+}
+
+.legend-income {
+  color: #2e7d32;
+}
+
+.legend-expense {
+  color: #c62828;
+  margin-left: 12;
+}
+
+.legend-label {
+  color: #607d8b;
+  font-size: 12;
+  margin-left: 4;
+  vertical-align: center;
+}
+
+.history-month {
+  border-bottom-width: 1;
+  border-bottom-color: #eceff1;
+  padding-bottom: 7;
+  padding-top: 7;
+}
+
+.history-month-label,
+.category-name {
+  color: #37474f;
+  font-size: 13;
+  font-weight: bold;
+}
+
+.history-line {
+  height: 23;
+}
+
+.history-kind {
+  color: #78909c;
+  font-size: 11;
+  vertical-align: center;
+}
+
+.history-track,
+.category-track {
+  background-color: #eceff1;
+  border-radius: 4;
+  height: 8;
+  vertical-align: center;
+}
+
+.history-bar,
+.category-bar {
+  border-radius: 4;
+  height: 8;
+  horizontal-align: left;
+}
+
+.history-income {
+  background-color: #43a047;
+}
+
+.history-expense {
+  background-color: #e53935;
+}
+
+.history-value {
+  color: #607d8b;
+  font-size: 10;
+  text-align: right;
+  vertical-align: center;
+}
+
+.category-row {
+  margin-top: 12;
+}
+
+.category-total {
+  color: #37474f;
+  font-size: 13;
+  font-weight: bold;
+}
+
+.category-track {
+  margin-top: 5;
+}
+
+.category-bar {
+  background-color: #ef6c00;
+}
+
+.report-empty {
+  color: #78909c;
+  font-size: 14;
+  margin-top: 12;
+}
+
+.export-card {
+  margin-bottom: 24;
+}
