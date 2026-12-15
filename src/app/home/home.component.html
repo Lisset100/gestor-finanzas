@@ -35,6 +35,11 @@
       <Label class="fas month-arrow" text="&#xf054;" col="2" (tap)="cambiarPeriodo(1)"></Label>
     </GridLayout>
 
+    <Label
+      [text]="'Plataforma: ' + plataformaActual"
+      class="platform-label"
+    ></Label>
+
     <StackLayout [nsRouterLink]="['/gastos']" class="dashboard-card gastos-card">
       <Label text="Gastos" class="dashboard-section-title"></Label>
       <Label [text]="'$' + totalGastos.toFixed(2)" class="dashboard-amount"></Label>

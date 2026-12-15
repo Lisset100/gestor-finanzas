@@ -57,10 +57,10 @@ export class ReportesComponent implements OnInit {
   }
 
   actualizarReporte(): void {
-    this.historial = Array.from({ length: 6 }, (_, index) => {
+    this.historial = Array.from({ length: 3 }, (_, index) => {
       const fecha = new Date(
         this.fechaSeleccionada.getFullYear(),
-        this.fechaSeleccionada.getMonth() - 5 + index,
+        this.fechaSeleccionada.getMonth() - 2 + index,
         1,
       )
       const year = fecha.getFullYear()

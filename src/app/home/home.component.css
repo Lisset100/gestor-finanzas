@@ -31,6 +31,13 @@
   text-transform: capitalize;
 }
 
+.platform-label {
+  color: #607d8b;
+  font-size: 12;
+  margin-bottom: 10;
+  text-align: center;
+}
+
 .dashboard-section-title {
   color: #263238;
   font-size: 19;

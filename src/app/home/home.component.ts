@@ -3,7 +3,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop'
 import { NavigationEnd, Router } from '@angular/router'
 import { filter } from 'rxjs/operators'
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer'
-import { Application } from '@nativescript/core'
+import { Application, isAndroid } from '@nativescript/core'
 import { GastosService } from '../services/gastos.service'
 import { IngresosService } from '../services/ingresos.service'
 import { ActivosService } from '../services/activos.service'
@@ -25,6 +25,7 @@ export class HomeComponent implements OnInit {
   totalIngresos = 0
   totalDepositosActivos = 0
   balance = 0
+  plataformaActual = 'Mobile'
   modoResumen: 'dia' | 'semana' | 'mes' = 'mes'
   fechaSeleccionada = new Date()
 
@@ -37,6 +38,9 @@ export class HomeComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    if (isAndroid) {
+      this.plataformaActual = 'Android'
+    }
     this.actualizarResumen()
     this.router.events
       .pipe(
