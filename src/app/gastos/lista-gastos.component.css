@@ -1,100 +1,30 @@
-/* ==========================================
-   Selector desplegable de categorías
-   ========================================== */
-
-.selector-categoria {
+.busqueda-contenedor {
   background-color: #ffffff;
   border-width: 1;
   border-color: #cfd8dc;
-  border-radius: 6;
-  padding: 12;
-  margin-bottom: 4;
+  border-radius: 8;
+  margin-bottom: 12;
 }
 
-.selector-categoria:active {
-  background-color: #f5f5f5;
-}
-
-.icono-categoria {
-  font-size: 22;
-  margin-right: 10;
-  vertical-align: center;
-}
-
-.texto-categoria {
-  font-size: 17;
-  color: #212121;
-  vertical-align: center;
-}
-
-.flecha-selector {
-  font-size: 14;
-  color: #757575;
-  vertical-align: center;
-}
-
-/* Panel desplegable */
-.panel-desplegable {
-  background-color: #ffffff;
-  border-width: 1;
-  border-color: #cfd8dc;
-  border-radius: 6;
-  padding: 8;
-  margin-bottom: 10;
-}
-
-/* Contenedor del buscador (TextField + ícono a la derecha) */
-.buscador-contenedor {
-  background-color: #f5f5f5;
-  border-width: 1;
-  border-color: #e0e0e0;
-  border-radius: 6;
-  padding: 0 10;
-  margin-bottom: 6;
-}
-
-/* TextField del buscador */
-.buscador-categoria {
+.busqueda-gastos {
   background-color: transparent;
   border-width: 0;
-  padding: 10 4;
-  font-size: 16;
   color: #212121;
+  placeholder-color: #607d8b;
+  font-family: system;
+  font-size: 15;
+  font-weight: 500;
+  height: 48;
+  padding: 0 16;
 }
 
-/* Ícono de búsqueda a la derecha */
-.icono-busqueda {
-  font-size: 20;
-  color: #757575;
-  margin-left: 6;
-  vertical-align: center;
+.gastos-list {
+  background-color: transparent;
 }
 
-/* Items de la lista */
-.item-categoria {
-  padding: 12 8;
-  border-bottom-width: 1;
-  border-bottom-color: #eeeeee;
-}
-
-.item-categoria:active {
-  background-color: #f5f5f5;
-}
-
-.item-categoria.-seleccionada {
-  background-color: #ffebee;
-  border-left-width: 3;
-  border-left-color: #b71c1c;
-}
-
-.icono-item {
-  font-size: 21;
-  margin-right: 10;
-  vertical-align: center;
-}
-
-.nombre-item {
-  font-size: 17;
-  color: #212121;
-  vertical-align: center;
+.gastos-empty {
+  color: #607d8b;
+  font-size: 15;
+  margin-top: 24;
+  text-align: center;
 }

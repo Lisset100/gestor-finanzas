@@ -7,26 +7,53 @@
     </GridLayout>
 </ActionBar>
 
-<ScrollView>
-    <StackLayout class="page__content p-15">
-        <GridLayout columns="auto, *" class="tarjeta-resumen">
-            <Label class="fas gastos-summary-icon" text="&#xf555;" col="0"></Label>
-            <StackLayout col="1">
-                <Label [text]="etiquetaPlataforma" class="subtitulo-plataforma"></Label>
-                <Label [text]="'Total al mes: $' + totalMensual" class="total-texto"></Label>
-            </StackLayout>
-        </GridLayout>
+<GridLayout rows="auto, auto, *" class="page__content p-15">
+    <GridLayout row="0" columns="auto, *" class="tarjeta-resumen">
+        <Label class="fas gastos-summary-icon" text="&#xf555;" col="0"></Label>
+        <StackLayout col="1">
+            <Label [text]="etiquetaPlataforma" class="subtitulo-plataforma"></Label>
+            <Label [text]="'Total al mes: $' + totalMensual" class="total-texto"></Label>
+        </StackLayout>
+    </GridLayout>
 
-        <!-- Lista dinámica con *ngFor (Requisito 7) -->
-        <StackLayout *ngFor="let gasto of gastos" [nsRouterLink]="['/gastos/detalle', gasto.id]" class="item-gasto">
-            <GridLayout columns="*, auto">
-                <StackLayout col="0">
+    <GridLayout row="1" class="busqueda-contenedor">
+        <TextField
+            [(ngModel)]="busqueda"
+            (textChange)="actualizarBusqueda($event)"
+            hint="Buscar por nombre, categoría o frecuencia"
+            class="busqueda-gastos"
+        ></TextField>
+    </GridLayout>
+
+    <ListView
+        *ngIf="gastosFiltrados.length > 0"
+        row="2"
+        [items]="gastosFiltrados"
+        separatorColor="transparent"
+        class="gastos-list"
+    >
+        <ng-template let-gasto="item">
+            <FlexboxLayout
+                flexDirection="row"
+                alignItems="center"
+                justifyContent="space-between"
+                class="item-gasto"
+                (tap)="abrirDetalle(gasto)"
+            >
+                <StackLayout flexGrow="1">
                     <Label [text]="gasto.nombre" class="nombre-gasto"></Label>
                     <Label [text]="gasto.categoria + ' • Día de pago: ' + gasto.diaPago" class="detalle-gasto"></Label>
                     <Label [text]="formatearFecha(gasto.fecha, gasto.frecuencia) + ' • ' + etiquetaFrecuencia(gasto.frecuencia)" class="detalle-gasto"></Label>
                 </StackLayout>
-                <Label [text]="'$' + gasto.monto" col="1" class="monto-gasto"></Label>
-            </GridLayout>
-        </StackLayout>
-    </StackLayout>
-</ScrollView>
+                <Label [text]="'$' + gasto.monto" class="monto-gasto"></Label>
+            </FlexboxLayout>
+        </ng-template>
+    </ListView>
+
+    <Label
+        *ngIf="gastosFiltrados.length === 0"
+        row="2"
+        text="No se encontraron gastos."
+        class="gastos-empty"
+    ></Label>
+</GridLayout>

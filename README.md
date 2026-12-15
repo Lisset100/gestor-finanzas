@@ -6,6 +6,7 @@ Aplicación móvil construida con **NativeScript + Angular** para administrar ga
 
 - Resumen diario, semanal y mensual.
 - Registro, edición y eliminación de gastos e ingresos.
+- Búsqueda de gastos en un `ListView` con plantilla `FlexboxLayout`.
 - Frecuencias única, diaria, semanal, quincenal y mensual.
 - Categorías predefinidas y categorías personalizadas.
 - Administración de activos y depósitos recurrentes.

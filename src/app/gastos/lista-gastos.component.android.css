@@ -42,3 +42,36 @@
     color: #c62828;
     vertical-align: center;
 }
+
+.busqueda-contenedor {
+  background-color: #ffffff;
+  border-width: 1;
+  border-color: #cfd8dc;
+  border-radius: 8;
+  margin-bottom: 12;
+}
+
+.busqueda-gastos {
+  background-color: transparent;
+  border-width: 1;
+  border-color: transparent;
+  color: #212121;
+  placeholder-color: #607d8b;
+  font-family: system;
+  font-size: 15;
+  font-weight: 500;
+  height: 48;
+  padding: 0 16;
+  vertical-align: center;
+}
+
+.gastos-list {
+  background-color: transparent;
+}
+
+.gastos-empty {
+  color: #607d8b;
+  font-size: 15;
+  margin-top: 24;
+  text-align: center;
+}
