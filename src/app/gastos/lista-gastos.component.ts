@@ -2,8 +2,9 @@ import { Component, DestroyRef, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer';
-import { Application, Dialogs } from '@nativescript/core';
+import { Application, Dialogs, EventData } from '@nativescript/core';
 import { RouterExtensions } from '@nativescript/angular';
+import { PullToRefresh } from '@nativescript-community/ui-pulltorefresh';
 import { filter } from 'rxjs/operators';
 import { GastosService, Gasto } from '../services/gastos.service';
 import { ToastService } from '../services/toast.service';
@@ -11,10 +12,10 @@ import {
   formatFrequency,
   formatLocalDate,
   formatLocalMonth,
-  FrecuenciaMovimiento
+  FrecuenciaMovimiento,
 } from '../services/finance-date';
 
-interface TextChangeEvent extends Event {
+interface TextChangeEvent extends EventData {
   value: string;
 }
 
@@ -22,7 +23,7 @@ interface TextChangeEvent extends Event {
   standalone: false,
   selector: 'ns-lista-gastos',
   templateUrl: './lista-gastos.component.html',
-  styleUrls: ['./lista-gastos.component.css']
+  styleUrls: ['./lista-gastos.component.css'],
 })
 export class ListaGastosComponent implements OnInit {
   gastos: Gasto[] = [];
@@ -44,7 +45,7 @@ export class ListaGastosComponent implements OnInit {
     this.router.events
       .pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
-        takeUntilDestroyed(this.destroyRef)
+        takeUntilDestroyed(this.destroyRef),
       )
       .subscribe(() => this.actualizarVista());
   }
@@ -54,7 +55,18 @@ export class ListaGastosComponent implements OnInit {
     this.totalMensual = this.gastosService.getTotalMensual();
   }
 
-  actualizarBusqueda(event: Event): void {
+  refrescarLista(args: Event | EventData): void {
+    const data = args as EventData;
+    const pullRefresh = data.object as PullToRefresh;
+    this.actualizarVista();
+
+    setTimeout(() => {
+      pullRefresh.refreshing = false;
+      this.toastService.mostrar('Lista de gastos actualizada');
+    }, 400);
+  }
+
+  actualizarBusqueda(event: Event | EventData): void {
     if (!this.esTextChangeEvent(event)) {
       return;
     }
@@ -71,8 +83,8 @@ export class ListaGastosComponent implements OnInit {
 
     return this.gastos.filter(gasto =>
       this.normalizarTexto(
-        `${gasto.nombre} ${gasto.categoria} ${formatFrequency(gasto.frecuencia)}`
-      ).includes(termino)
+        `${gasto.nombre} ${gasto.categoria} ${formatFrequency(gasto.frecuencia)}`,
+      ).includes(termino),
     );
   }
 
@@ -129,7 +141,7 @@ export class ListaGastosComponent implements OnInit {
       .trim();
   }
 
-  private esTextChangeEvent(event: Event): event is TextChangeEvent {
+  private esTextChangeEvent(event: Event | EventData): event is TextChangeEvent {
     return 'value' in event && typeof event.value === 'string';
   }
 

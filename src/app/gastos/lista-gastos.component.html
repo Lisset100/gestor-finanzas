@@ -25,31 +25,35 @@
         ></TextField>
     </GridLayout>
 
-    <ListView
+    <PullToRefresh
         *ngIf="gastosFiltrados.length > 0"
         row="2"
-        [items]="gastosFiltrados"
-        separatorColor="transparent"
-        class="gastos-list"
+        (refresh)="refrescarLista($event)"
     >
-        <ng-template let-gasto="item">
-            <FlexboxLayout
-                flexDirection="row"
-                alignItems="center"
-                justifyContent="space-between"
-                class="item-gasto"
-                (tap)="abrirDetalle(gasto)"
-                (longPress)="onLongPressGasto(gasto)"
-            >
-                <StackLayout flexGrow="1">
-                    <Label [text]="gasto.nombre" class="nombre-gasto"></Label>
-                    <Label [text]="gasto.categoria + ' • Día de pago: ' + gasto.diaPago" class="detalle-gasto"></Label>
-                    <Label [text]="formatearFecha(gasto.fecha, gasto.frecuencia) + ' • ' + etiquetaFrecuencia(gasto.frecuencia)" class="detalle-gasto"></Label>
-                </StackLayout>
-                <Label [text]="'$' + gasto.monto" class="monto-gasto"></Label>
-            </FlexboxLayout>
-        </ng-template>
-    </ListView>
+        <ListView
+            [items]="gastosFiltrados"
+            separatorColor="transparent"
+            class="gastos-list"
+        >
+            <ng-template let-gasto="item">
+                <FlexboxLayout
+                    flexDirection="row"
+                    alignItems="center"
+                    justifyContent="space-between"
+                    class="item-gasto"
+                    (tap)="abrirDetalle(gasto)"
+                    (longPress)="onLongPressGasto(gasto)"
+                >
+                    <StackLayout flexGrow="1">
+                        <Label [text]="gasto.nombre" class="nombre-gasto"></Label>
+                        <Label [text]="gasto.categoria + ' • Día de pago: ' + gasto.diaPago" class="detalle-gasto"></Label>
+                        <Label [text]="formatearFecha(gasto.fecha, gasto.frecuencia) + ' • ' + etiquetaFrecuencia(gasto.frecuencia)" class="detalle-gasto"></Label>
+                    </StackLayout>
+                    <Label [text]="'$' + gasto.monto" class="monto-gasto"></Label>
+                </FlexboxLayout>
+            </ng-template>
+        </ListView>
+    </PullToRefresh>
 
     <Label
         *ngIf="gastosFiltrados.length === 0"
