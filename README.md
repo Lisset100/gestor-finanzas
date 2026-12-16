@@ -1,4 +1,4 @@
-# Gestor de Suscripciones
+# Gestor de Finanzas
 
 Aplicación móvil construida con **NativeScript + Angular** para administrar gastos, ingresos, activos, presupuestos y reportes financieros. Los datos se guardan localmente en el dispositivo mediante `ApplicationSettings`.
 
