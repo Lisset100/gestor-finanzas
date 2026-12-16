@@ -85,18 +85,21 @@
       [text]="frecuencia === 'quincenal'
         ? 'El monto se contará el día 15 y el último día de cada mes, desde la fecha de inicio.'
         : 'El monto se contará según la frecuencia seleccionada.'"
+      textWrap="true"
       class="detalle-gasto m-t-5"
     ></Label>
 
     <Label
       *ngIf="mensajeError"
       [text]="mensajeError"
+      textWrap="true"
       class="text-danger m-t-10"
     ></Label>
 
     <Button
+      #btnGuardar
       [text]="esNuevo ? 'Guardar Ingreso' : 'Guardar cambios'"
-      (tap)="guardar()"
+      (tap)="guardar(btnGuardar)"
       class="-primary m-t-20"
     ></Button>
     <Button

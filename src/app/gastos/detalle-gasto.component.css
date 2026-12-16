@@ -200,3 +200,7 @@ TextField {
   margin: 12 8;
   text-align: center;
 }
+.text-danger {
+  color: #d32f2f;
+  font-size: 14;
+}

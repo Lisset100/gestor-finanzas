@@ -89,7 +89,20 @@
     ></TextField>
 
     <Label text="Monto ($)" class="font-weight-bold m-t-10"></Label>
-    <TextField [(ngModel)]="monto" hint="Ej. 500" keyboardType="number" class="input"></TextField>
+    <TextField
+      [(ngModel)]="monto"
+      #montoCtrl="ngModel"
+      appMontoPositivo
+      hint="Ej. 500"
+      keyboardType="number"
+      class="input"
+    ></TextField>
+    <Label
+      *ngIf="montoCtrl.invalid && (montoCtrl.dirty || montoCtrl.touched)"
+      text="El monto debe ser un número mayor a cero (no se permiten negativos)."
+      textWrap="true"
+      class="text-danger m-t-5"
+    ></Label>
 
     <StackLayout *ngIf="frecuencia === 'mensual'">
       <Label text="Día de pago (1-31)" class="font-weight-bold m-t-10"></Label>
@@ -123,12 +136,23 @@
       [text]="frecuencia === 'quincenal'
         ? 'El monto se contará el día 15 y el último día de cada mes, desde la fecha de inicio.'
         : 'El monto se contará según la frecuencia seleccionada.'"
+      textWrap="true"
       class="detalle-gasto m-t-5"
     ></Label>
 
-    <Label *ngIf="mensajeError" [text]="mensajeError" class="text-danger m-t-10"></Label>
+    <Label
+      *ngIf="mensajeError"
+      [text]="mensajeError"
+      textWrap="true"
+      class="text-danger m-t-10"
+    ></Label>
 
-    <Button [text]="esNuevo ? 'Guardar Gasto' : 'Guardar cambios'" (tap)="guardar()" class="-primary m-t-20"></Button>
+    <Button
+      #btnGuardar
+      [text]="esNuevo ? 'Guardar Gasto' : 'Guardar cambios'"
+      (tap)="guardar(btnGuardar)"
+      class="-primary m-t-20"
+    ></Button>
     <Button *ngIf="!esNuevo" text="Eliminar Gasto" (tap)="eliminar()" class="-outline m-t-10"></Button>
   </StackLayout>
 </ScrollView>

@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { RouterExtensions } from '@nativescript/angular'
+import { View } from '@nativescript/core'
 import { GastosService } from '../services/gastos.service'
+import { ToastService } from '../services/toast.service'
 import { CATEGORIAS_GASTO } from '../services/gastos-categorias'
 import {
   firstDayOfMonth,
@@ -84,6 +86,7 @@ export class DetalleGastoComponent implements OnInit {
     private route: ActivatedRoute,
     private router: RouterExtensions,
     private gastosService: GastosService,
+    private toastService: ToastService,
   ) {}
 
   ngOnInit(): void {
@@ -91,8 +94,10 @@ export class DetalleGastoComponent implements OnInit {
     this.esNuevo = this.idActual === 0
     this.cargarCategorias()
 
-    if (!this.esNuevo) {
-      const gasto = this.gastosService.getGastoPorId(this.idActual);
+    if (this.esNuevo) {
+      this.sugerencias = this.gastosPorCategoria[this.categoriaSeleccionada] ?? []
+    } else {
+      const gasto = this.gastosService.getGastoPorId(this.idActual)
       if (gasto) {
         this.nombre = gasto.nombre
         this.monto = gasto.monto.toString()
@@ -142,7 +147,11 @@ export class DetalleGastoComponent implements OnInit {
   }
 
   get esCategoriaPersonalizada(): boolean {
-    return !CATEGORIAS_GASTO.includes(this.categoriaSeleccionada)
+    return (
+      this.categoriaSeleccionada === 'Otra categoría' ||
+      !CATEGORIAS_GASTO.includes(this.categoriaSeleccionada) ||
+      this.sugerencias.length === 0
+    )
   }
 
   toggleCategorias(): void {
@@ -189,7 +198,7 @@ export class DetalleGastoComponent implements OnInit {
     this.mensajeError = ''
   }
 
-  guardar(): void {
+  async guardar(boton?: unknown): Promise<void> {
     const categoria = this.categoriaSeleccionada === 'Otra categoría'
       ? this.categoriaManual.trim()
       : this.categoriaSeleccionada
@@ -199,6 +208,7 @@ export class DetalleGastoComponent implements OnInit {
 
     if (!categoria || !nombre || !Number.isFinite(monto) || monto <= 0) {
       this.mensajeError = 'Completa la categoría, el gasto y un monto mayor a cero.'
+      await this.animarError(boton)
       return
     }
     if (
@@ -206,6 +216,7 @@ export class DetalleGastoComponent implements OnInit {
       (!Number.isInteger(diaPago) || diaPago < 1 || diaPago > 31)
     ) {
       this.mensajeError = 'El día de pago debe estar entre 1 y 31.'
+      await this.animarError(boton)
       return
     }
 
@@ -222,16 +233,41 @@ export class DetalleGastoComponent implements OnInit {
       frecuencia: this.frecuencia,
     }
 
+    await this.animarExito(boton)
+
     if (this.esNuevo) {
       this.gastosService.agregarGasto(cambios)
+      this.toastService.mostrar('Gasto guardado correctamente')
     } else {
       this.gastosService.actualizarGasto(this.idActual, cambios)
+      this.toastService.mostrar('Gasto actualizado correctamente')
     }
     this.router.back()
   }
 
+  private async animarError(vista?: unknown): Promise<void> {
+    const boton = vista as View | undefined
+    if (!boton?.animate) {
+      return
+    }
+    await boton.animate({ translate: { x: -10, y: 0 }, duration: 60 })
+    await boton.animate({ translate: { x: 10, y: 0 }, duration: 60 })
+    await boton.animate({ translate: { x: -6, y: 0 }, duration: 60 })
+    await boton.animate({ translate: { x: 0, y: 0 }, duration: 60 })
+  }
+
+  private async animarExito(vista?: unknown): Promise<void> {
+    const boton = vista as View | undefined
+    if (!boton?.animate) {
+      return
+    }
+    await boton.animate({ scale: { x: 0.94, y: 0.94 }, duration: 90 })
+    await boton.animate({ scale: { x: 1, y: 1 }, duration: 90 })
+  }
+
   eliminar(): void {
     this.gastosService.eliminarGasto(this.idActual)
+    this.toastService.mostrar('Gasto eliminado')
     this.router.back()
   }
 }

@@ -3,6 +3,7 @@ import { NativeScriptCommonModule, NativeScriptFormsModule } from '@nativescript
 import { GastosRoutingModule } from './gastos-routing.module';
 import { ListaGastosComponent } from './lista-gastos.component';
 import { DetalleGastoComponent } from './detalle-gasto.component';
+import { ValidarMontoDirective } from './validar-monto.directive';
 
 @NgModule({
   imports: [
@@ -12,7 +13,8 @@ import { DetalleGastoComponent } from './detalle-gasto.component';
   ],
   declarations: [
     ListaGastosComponent,
-    DetalleGastoComponent
+    DetalleGastoComponent,
+    ValidarMontoDirective
   ],
   schemas: [NO_ERRORS_SCHEMA]
 })

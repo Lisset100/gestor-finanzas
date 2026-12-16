@@ -39,6 +39,7 @@
                 justifyContent="space-between"
                 class="item-gasto"
                 (tap)="abrirDetalle(gasto)"
+                (longPress)="onLongPressGasto(gasto)"
             >
                 <StackLayout flexGrow="1">
                     <Label [text]="gasto.nombre" class="nombre-gasto"></Label>

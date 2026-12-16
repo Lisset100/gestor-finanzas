@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core'
 import { ActivatedRoute } from '@angular/router'
 import { RouterExtensions } from '@nativescript/angular'
+import { View } from '@nativescript/core'
 import { IngresosService } from '../services/ingresos.service'
+import { ToastService } from '../services/toast.service'
 import {
   firstDayOfMonth,
   FrecuenciaMovimiento,
@@ -28,6 +30,7 @@ export class DetalleIngresoComponent implements OnInit {
     private route: ActivatedRoute,
     private router: RouterExtensions,
     private ingresosService: IngresosService,
+    private toastService: ToastService,
   ) {}
 
   ngOnInit(): void {
@@ -67,12 +70,13 @@ export class DetalleIngresoComponent implements OnInit {
     return formatMonthAndYear(this.fechaSeleccionada)
   }
 
-  guardar(): void {
+  async guardar(boton?: unknown): Promise<void> {
     const concepto = this.concepto.trim()
     const monto = Number(this.monto)
 
     if (!concepto || !Number.isFinite(monto) || monto <= 0) {
       this.mensajeError = 'Escribe un concepto y un monto mayor a cero.'
+      await this.animarError(boton)
       return
     }
 
@@ -87,16 +91,41 @@ export class DetalleIngresoComponent implements OnInit {
       frecuencia: this.frecuencia,
     }
 
+    await this.animarExito(boton)
+
     if (this.esNuevo) {
       this.ingresosService.agregarIngreso(ingreso)
+      this.toastService.mostrar('Ingreso guardado correctamente')
     } else {
       this.ingresosService.actualizarIngreso(this.idActual, ingreso)
+      this.toastService.mostrar('Ingreso actualizado correctamente')
     }
     this.router.back()
   }
 
+  private async animarError(vista?: unknown): Promise<void> {
+    const boton = vista as View | undefined
+    if (!boton?.animate) {
+      return
+    }
+    await boton.animate({ translate: { x: -10, y: 0 }, duration: 60 })
+    await boton.animate({ translate: { x: 10, y: 0 }, duration: 60 })
+    await boton.animate({ translate: { x: -6, y: 0 }, duration: 60 })
+    await boton.animate({ translate: { x: 0, y: 0 }, duration: 60 })
+  }
+
+  private async animarExito(vista?: unknown): Promise<void> {
+    const boton = vista as View | undefined
+    if (!boton?.animate) {
+      return
+    }
+    await boton.animate({ scale: { x: 0.94, y: 0.94 }, duration: 90 })
+    await boton.animate({ scale: { x: 1, y: 1 }, duration: 90 })
+  }
+
   eliminar(): void {
     this.ingresosService.eliminarIngreso(this.idActual)
+    this.toastService.mostrar('Ingreso eliminado')
     this.router.back()
   }
 }

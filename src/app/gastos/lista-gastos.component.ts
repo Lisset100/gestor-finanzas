@@ -2,10 +2,11 @@ import { Component, DestroyRef, OnInit } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router } from '@angular/router';
 import { RadSideDrawer } from 'nativescript-ui-sidedrawer';
-import { Application } from '@nativescript/core';
+import { Application, Dialogs } from '@nativescript/core';
 import { RouterExtensions } from '@nativescript/angular';
 import { filter } from 'rxjs/operators';
 import { GastosService, Gasto } from '../services/gastos.service';
+import { ToastService } from '../services/toast.service';
 import {
   formatFrequency,
   formatLocalDate,
@@ -35,6 +36,7 @@ export class ListaGastosComponent implements OnInit {
     private router: Router,
     private destroyRef: DestroyRef,
     private routerExtensions: RouterExtensions,
+    private toastService: ToastService,
   ) {}
 
   ngOnInit(): void {
@@ -76,6 +78,39 @@ export class ListaGastosComponent implements OnInit {
 
   abrirDetalle(gasto: Gasto): void {
     this.routerExtensions.navigate(['/gastos/detalle', gasto.id]);
+  }
+
+  async onLongPressGasto(gasto: Gasto): Promise<void> {
+    const opciones: Record<string, FrecuenciaMovimiento> = {
+      'Cambiar a Mensual': 'mensual',
+      'Cambiar a Quincenal': 'quincenal',
+      'Cambiar a Semanal': 'semanal',
+      'Cambiar a Una vez': 'unica',
+    };
+
+    const seleccion = await Dialogs.action({
+      title: `Modificar "${gasto.nombre}"`,
+      message: 'Selecciona la nueva frecuencia del gasto:',
+      cancelButtonText: 'Cancelar',
+      actions: Object.keys(opciones),
+    });
+
+    const nuevaFrecuencia = opciones[seleccion];
+    if (!nuevaFrecuencia || nuevaFrecuencia === gasto.frecuencia) {
+      return;
+    }
+
+    this.gastosService.actualizarGasto(gasto.id, {
+      nombre: gasto.nombre,
+      monto: gasto.monto,
+      diaPago: gasto.diaPago,
+      categoria: gasto.categoria,
+      fecha: gasto.fecha,
+      frecuencia: nuevaFrecuencia,
+    });
+
+    this.actualizarVista();
+    this.toastService.mostrar(`Frecuencia cambiada a ${formatFrequency(nuevaFrecuencia)}`);
   }
 
   formatearFecha(fecha: string, frecuencia: FrecuenciaMovimiento): string {
