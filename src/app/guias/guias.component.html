@@ -1,0 +1,82 @@
+<ActionBar title="Guías Financieras"></ActionBar>
+
+<GridLayout rows="auto, auto, *" class="p-12">
+  <SearchBar
+    row="0"
+    hint="Buscar por tema o categoría..."
+    [text]="terminoBusqueda"
+    (submit)="onBuscar($event)"
+    (clear)="onLimpiar()"
+    class="m-b-8"
+  ></SearchBar>
+
+  <GridLayout row="1" columns="*, *" class="m-b-12">
+    <Button
+      col="0"
+      text="Todas"
+      [class]="!soloFavoritas ? '-primary' : '-outline'"
+      (tap)="cambiarVista(false)"
+      class="m-r-4"
+    ></Button>
+    <Button
+      col="1"
+      [text]="'Favoritas (' + favoritas.length + ')'"
+      [class]="soloFavoritas ? '-primary' : '-outline'"
+      (tap)="cambiarVista(true)"
+      class="m-l-4"
+    ></Button>
+  </GridLayout>
+
+  <GridLayout row="2">
+    <ActivityIndicator
+      *ngIf="cargando && !soloFavoritas"
+      busy="true"
+      verticalAlignment="center"
+      horizontalAlignment="center"
+    ></ActivityIndicator>
+
+    <Label
+      *ngIf="!cargando && !soloFavoritas && error"
+      [text]="error"
+      textWrap="true"
+      class="text-danger text-center p-16"
+      verticalAlignment="center"
+    ></Label>
+
+    <Label
+      *ngIf="(!cargando || soloFavoritas) && !error && guiasVisibles.length === 0"
+      [text]="soloFavoritas ? 'Aún no tienes guías guardadas en favoritas.' : 'No se encontraron guías.'"
+      textWrap="true"
+      class="text-muted text-center p-16"
+      verticalAlignment="center"
+    ></Label>
+
+    <ListView
+      *ngIf="(!cargando || soloFavoritas) && (!error || soloFavoritas) && guiasVisibles.length > 0"
+      [items]="guiasVisibles"
+      class="list-group"
+    >
+      <ng-template let-guia="item">
+        <GridLayout columns="*, auto" class="list-group-item p-12">
+          <StackLayout col="0" class="p-r-8">
+            <Label [text]="guia.titulo" class="font-weight-bold h3" textWrap="true"></Label>
+            <Label
+              [text]="guia.categoria + ' · ' + guia.tiempoLectura"
+              class="text-primary footnote m-t-2"
+            ></Label>
+            <Label [text]="guia.resumen" class="body text-muted m-t-4" textWrap="true"></Label>
+          </StackLayout>
+
+          <Label
+            col="1"
+            text="&#xf005;"
+            class="fas t-24 p-8"
+            [style.color]="esFavorita(guia.id) ? '#f59e0b' : '#b0b7c3'"
+            verticalAlignment="top"
+            (tap)="alternarFavorita(guia)"
+          ></Label>
+        </GridLayout>
+      </ng-template>
+    </ListView>
+  </GridLayout>
+</GridLayout>

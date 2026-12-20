@@ -1,13 +1,16 @@
-<ActionBar class="action-bar">
-  <NavigationButton visibility="hidden"></NavigationButton>
-  <GridLayout columns="50, *">
-    <Label class="action-bar-title" text="Settings" colSpan="2"></Label>
-
-    <Label class="fas" text="&#xf0c9;" (tap)="onDrawerButtonTap()"></Label>
-  </GridLayout>
+<ActionBar title="Ajustes">
+  <NavigationButton text="Menú" android.systemIcon="ic_menu_more" (tap)="onDrawerButtonTap()"></NavigationButton>
+  <ActionItem text="Menú" ios.position="left" android.systemIcon="ic_menu_sort_by_size" (tap)="onDrawerButtonTap()"></ActionItem>
 </ActionBar>
 
-<GridLayout class="page__content">
-  <Label class="page__content-icon fas" text="&#xf013;"></Label>
-  <Label class="page__content-placeholder" text="<!-- Page content goes here -->"></Label>
-</GridLayout>
+<ScrollView>
+  <StackLayout padding="16">
+    <Label text="Perfil de usuario" fontSize="14" opacity="0.7" marginBottom="4"></Label>
+    <Label [text]="nombreUsuario" fontSize="22" fontWeight="bold" marginBottom="16"></Label>
+
+    <Label text="Servidor de API (Ngrok)" fontSize="14" opacity="0.7" marginBottom="4"></Label>
+    <Label [text]="ngrokUrl || 'Sin configurar'" fontSize="15" textWrap="true" marginBottom="24"></Label>
+
+    <Button text="Editar ajustes" class="-primary" (tap)="irAEditar()"></Button>
+  </StackLayout>
+</ScrollView>

@@ -68,6 +68,16 @@
           <Label col="1" text="Reportes" class="p-r-10"></Label>
         </GridLayout>
 
+        <GridLayout
+          columns="auto, *"
+          class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/guias')"
+          (tap)="onNavItemTap('/guias')"
+        >
+          <Label col="0" text="&#xf02d;" class="nt-icon fas"></Label>
+          <Label col="1" text="Guías Financieras" class="p-r-10"></Label>
+        </GridLayout>
+
         <StackLayout class="hr"></StackLayout>
 
         <GridLayout

@@ -29,7 +29,8 @@ export class ListaIngresosComponent implements OnInit {
     private destroyRef: DestroyRef,
   ) {}
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
+    await this.ingresosService.init()
     this.actualizarVista()
     this.router.events
       .pipe(

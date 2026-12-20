@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core'
 import { ApplicationSettings } from '@nativescript/core'
+import { DatabaseService } from './database.service'
 import {
   FrecuenciaMovimiento,
   monthlyOccurrences,
@@ -8,6 +9,14 @@ import {
 } from './finance-date'
 
 export interface Ingreso {
+  id: number
+  concepto: string
+  monto: number
+  fecha: string
+  frecuencia: FrecuenciaMovimiento
+}
+
+interface IngresoRow {
   id: number
   concepto: string
   monto: number
@@ -27,23 +36,47 @@ interface IngresoGuardado extends Omit<Ingreso, 'fecha' | 'frecuencia'> {
 export class IngresosService {
   private readonly STORAGE_KEY = 'mis_ingresos_v1'
   private readonly SAMPLE_INITIALIZED_KEY = 'mis_ingresos_ejemplo_inicializado_v1'
-  private ingresos: Ingreso[] = []
+  private readonly MIGRADO_KEY = 'ingresos_migrados_sqlite_v1'
 
-  constructor() {
-    this.cargarDatos()
+  private ingresos: Ingreso[] = []
+  private inicializado: Promise<void> | null = null
+
+  constructor(private db: DatabaseService) {
+    this.init()
   }
 
-  private cargarDatos(): void {
+  init(): Promise<void> {
+    if (!this.inicializado) {
+      this.inicializado = this.cargarDesdeSQLite()
+    }
+    return this.inicializado
+  }
+
+  private async cargarDesdeSQLite(): Promise<void> {
+    await this.db.init()
+
+    const filas = await this.db.select<IngresoRow>('SELECT * FROM ingresos ORDER BY id ASC')
+
+    if (filas.length > 0) {
+      this.ingresos = filas.map(fila => ({
+        id: Number(fila.id),
+        concepto: fila.concepto,
+        monto: Number(fila.monto),
+        fecha: fila.fecha,
+        frecuencia: fila.frecuencia,
+      }))
+    } else if (!ApplicationSettings.getBoolean(this.MIGRADO_KEY, false)) {
+      await this.migrarDesdeApplicationSettings()
+    }
+  }
+
+  private async migrarDesdeApplicationSettings(): Promise<void> {
     const guardados = ApplicationSettings.getString(this.STORAGE_KEY)
     const hoy = toLocalDateString(new Date())
+
     if (guardados) {
       const ingresosGuardados = JSON.parse(guardados) as IngresoGuardado[]
-      let datosActualizados = false
       this.ingresos = ingresosGuardados.map(ingreso => {
-        if (!ingreso.fecha || !ingreso.frecuencia) {
-          datosActualizados = true
-        }
-
         const { recurrenteMensual, ...ingresoActual } = ingreso
         return {
           ...ingresoActual,
@@ -55,9 +88,6 @@ export class IngresosService {
           ),
         }
       })
-      if (datosActualizados) {
-        this.guardarDatos()
-      }
     }
 
     if (ApplicationSettings.getString(this.SAMPLE_INITIALIZED_KEY) !== 'true') {
@@ -69,14 +99,25 @@ export class IngresosService {
           fecha: hoy,
           frecuencia: 'mensual',
         }]
-        this.guardarDatos()
       }
       ApplicationSettings.setString(this.SAMPLE_INITIALIZED_KEY, 'true')
     }
-  }
 
-  private guardarDatos(): void {
-    ApplicationSettings.setString(this.STORAGE_KEY, JSON.stringify(this.ingresos))
+    for (const ingreso of this.ingresos) {
+      await this.db.execute(
+        `INSERT OR REPLACE INTO ingresos (id, concepto, monto, fecha, frecuencia)
+         VALUES (?, ?, ?, ?, ?)`,
+        [
+          ingreso.id,
+          ingreso.concepto,
+          ingreso.monto,
+          ingreso.fecha,
+          ingreso.frecuencia,
+        ],
+      )
+    }
+
+    ApplicationSettings.setBoolean(this.MIGRADO_KEY, true)
   }
 
   getIngresos(): Ingreso[] {
@@ -101,8 +142,20 @@ export class IngresosService {
   }
 
   agregarIngreso(nuevo: Omit<Ingreso, 'id'>): void {
-    this.ingresos.push({ id: Date.now(), ...nuevo })
-    this.guardarDatos()
+    const ingreso: Ingreso = { id: Date.now(), ...nuevo }
+    this.ingresos.push(ingreso)
+
+    void this.db.execute(
+      `INSERT INTO ingresos (id, concepto, monto, fecha, frecuencia)
+       VALUES (?, ?, ?, ?, ?)`,
+      [
+        ingreso.id,
+        ingreso.concepto,
+        ingreso.monto,
+        ingreso.fecha,
+        ingreso.frecuencia,
+      ],
+    )
   }
 
   actualizarIngreso(id: number, cambios: Omit<Ingreso, 'id'>): void {
@@ -111,12 +164,26 @@ export class IngresosService {
       throw new Error(`No se encontró el ingreso con id ${id}`)
     }
 
-    this.ingresos[index] = { id, ...cambios }
-    this.guardarDatos()
+    const ingresoActualizado: Ingreso = { id, ...cambios }
+    this.ingresos[index] = ingresoActualizado
+
+    void this.db.execute(
+      `UPDATE ingresos
+       SET concepto = ?, monto = ?, fecha = ?, frecuencia = ?
+       WHERE id = ?`,
+      [
+        ingresoActualizado.concepto,
+        ingresoActualizado.monto,
+        ingresoActualizado.fecha,
+        ingresoActualizado.frecuencia,
+        id,
+      ],
+    )
   }
 
   eliminarIngreso(id: number): void {
     this.ingresos = this.ingresos.filter(ingreso => ingreso.id !== id)
-    this.guardarDatos()
+
+    void this.db.execute('DELETE FROM ingresos WHERE id = ?', [id])
   }
 }

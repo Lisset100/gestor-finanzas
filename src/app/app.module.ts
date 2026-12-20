@@ -4,11 +4,12 @@ import { NativeScriptUISideDrawerModule } from 'nativescript-ui-sidedrawer/angul
 
 import { AppRoutingModule } from './app-routing.module'
 import { AppComponent } from './app.component'
+import { GuiasComponent } from './guias/guias.component'
 
 @NgModule({
   bootstrap: [AppComponent],
   imports: [AppRoutingModule, NativeScriptModule, NativeScriptUISideDrawerModule],
-  declarations: [AppComponent],
+  declarations: [AppComponent, GuiasComponent],
   schemas: [NO_ERRORS_SCHEMA],
 })
 export class AppModule {}

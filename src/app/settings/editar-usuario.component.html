@@ -1,0 +1,35 @@
+<ActionBar title="Editar ajustes">
+  <NavigationButton text="Atrás"></NavigationButton>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout padding="16">
+    <Label text="Nombre de usuario" fontSize="14" marginBottom="4"></Label>
+    <TextField
+      [(ngModel)]="nombreUsuario"
+      hint="Ej. Carlos"
+      autocorrect="false"
+      marginBottom="16">
+    </TextField>
+
+    <Label text="URL de Ngrok (opcional)" fontSize="14" marginBottom="4"></Label>
+    <TextField
+      [(ngModel)]="ngrokUrl"
+      hint="https://tu-tunel.ngrok-free.app"
+      keyboardType="url"
+      autocapitalizationType="none"
+      autocorrect="false"
+      marginBottom="16">
+    </TextField>
+
+    <Label
+      *ngIf="mensajeError"
+      [text]="mensajeError"
+      color="#d32f2f"
+      textWrap="true"
+      marginBottom="12">
+    </Label>
+
+    <Button text="Guardar cambios" class="-primary" (tap)="guardar()"></Button>
+  </StackLayout>
+</ScrollView>

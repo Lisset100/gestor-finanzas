@@ -40,7 +40,8 @@ export class ListaGastosComponent implements OnInit {
     private toastService: ToastService,
   ) {}
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
+    await this.gastosService.init();
     this.actualizarVista();
     this.router.events
       .pipe(

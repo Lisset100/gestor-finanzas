@@ -21,7 +21,8 @@ export class ListaActivosComponent implements OnInit {
 
   constructor(private activosService: ActivosService) {}
 
-  ngOnInit(): void {
+  async ngOnInit(): Promise<void> {
+    await this.activosService.init()
     this.actualizarVista()
   }
 
