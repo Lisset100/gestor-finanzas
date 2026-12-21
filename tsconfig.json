@@ -10,12 +10,17 @@
     "noEmitOnError": true,
     "skipLibCheck": true,
     "lib": ["ESNext", "dom"],
+    "types": ["jasmine"],
     "paths": {
       "~/*": ["./src/*"],
       "@/*": ["./src/*"]
     }
   },
-  "include": ["./src/**/*.ios.ts", "./src/**/*.android.ts"],
+  "include": [
+    "./src/**/*.ios.ts",
+    "./src/**/*.android.ts",
+    "./src/tests/**/*.ts"
+  ],
   "files": ["./src/main.ts", "./references.d.ts", "./src/polyfills.ts"],
   "exclude": ["node_modules", "platforms"]
 }

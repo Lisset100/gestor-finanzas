@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<testsuite name="NativeScript / 36 (16; sdk_gphone64_arm64)" package="" timestamp="2026-12-21T05:37:02" id="0" hostname="MacBook-Air-de-Lisset.local" tests="5" errors="0" failures="0" time="0.003">
+  <properties>
+    <property name="browser.fullName" value="NativeScript / 36 (16; sdk_gphone64_arm64)"/>
+  </properties>
+  <testcase name="gastosReducer (Redux) debe retornar el estado inicial cuando recibe una acción desconocida" time="0.002" classname="gastosReducer (Redux)"/>
+  <testcase name="gastosReducer (Redux) debe eliminar un gasto con ELIMINAR_GASTO" time="0.001" classname="gastosReducer (Redux)"/>
+  <testcase name="gastosReducer (Redux) debe cambiar la frecuencia del gasto con CAMBIAR_FRECUENCIA_GASTO" time="0" classname="gastosReducer (Redux)"/>
+  <testcase name="gastosReducer (Redux) debe agregar un gasto con AGREGAR_GASTO" time="0" classname="gastosReducer (Redux)"/>
+  <testcase name="A suite contains spec with an expectation" time="0" classname="A suite"/>
+  <system-out>
+    <![CDATA[NativeScript / 36 (16; sdk_gphone64_arm64) ERROR
+  Disconnected Client disconnected from CONNECTED state (client namespace disconnect)
+
+]]>
+  </system-out>
+  <system-err/>
+</testsuite>

@@ -1,0 +1,21 @@
+<ActionBar title="Mapa">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="regresar()"></NavigationButton>
+</ActionBar>
+
+<GridLayout rows="auto, *">
+  <StackLayout row="0" class="p-12" backgroundColor="#f3f4f6">
+    <Label text="Sucursal / Punto de referencia" class="body font-weight-bold"></Label>
+    <Label
+      [text]="'Lat: ' + latitud + ' | Lng: ' + longitud"
+      class="footnote text-muted m-t-2"
+    ></Label>
+  </StackLayout>
+
+  <MapView
+    row="1"
+    [lat]="latitud"
+    [lng]="longitud"
+    [zoom]="zoom"
+    (ready)="onMapReady($any($event))"
+  ></MapView>
+</GridLayout>

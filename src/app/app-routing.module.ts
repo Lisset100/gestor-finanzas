@@ -2,6 +2,8 @@ import { NgModule } from '@angular/core'
 import { Routes } from '@angular/router'
 import { NativeScriptRouterModule } from '@nativescript/angular'
 import { GuiasComponent } from './guias/guias.component'
+import { CamaraComponent } from './camara/camara.component'
+import { MapaComponent } from './mapa/mapa.component'
 
 const routes: Routes = [
   { path: '', redirectTo: '/home', pathMatch: 'full' },
@@ -34,6 +36,8 @@ const routes: Routes = [
     loadChildren: () => import('~/app/settings/settings.module').then((m) => m.SettingsModule),
   },
   { path: 'guias', component: GuiasComponent },
+  { path: 'camara', component: CamaraComponent },
+  { path: 'mapa', component: MapaComponent },
 ]
 
 @NgModule({

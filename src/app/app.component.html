@@ -78,6 +78,26 @@
           <Label col="1" text="Guías Financieras" class="p-r-10"></Label>
         </GridLayout>
 
+        <GridLayout
+          columns="auto, *"
+          class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/camara')"
+          (tap)="onNavItemTap('/camara')"
+        >
+          <Label col="0" text="&#xf030;" class="nt-icon fas"></Label>
+          <Label col="1" text="Cámara y Compartir" class="p-r-10"></Label>
+        </GridLayout>
+
+        <GridLayout
+          columns="auto, *"
+          class="nt-drawer__list-item"
+          [class.-selected]="isComponentSelected('/mapa')"
+          (tap)="onNavItemTap('/mapa')"
+        >
+          <Label col="0" text="&#xf3c5;" class="nt-icon fas"></Label>
+          <Label col="1" text="Mapa" class="p-r-10"></Label>
+        </GridLayout>
+
         <StackLayout class="hr"></StackLayout>
 
         <GridLayout

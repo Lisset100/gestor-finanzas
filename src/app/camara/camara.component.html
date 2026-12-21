@@ -1,0 +1,52 @@
+<ActionBar title="Cámara y Compartir">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="regresar()"></NavigationButton>
+</ActionBar>
+
+<ScrollView>
+  <StackLayout class="p-16">
+    <!-- Compartir texto (Punto 3) -->
+    <Label text="Compartir texto" class="h3 font-weight-bold m-b-8"></Label>
+    <TextField
+      [text]="textoCompartir"
+      (textChange)="textoCompartir = $any($event).value"
+      hint="Escribe un mensaje para compartir..."
+      class="input input-border p-12 m-b-8"
+    ></TextField>
+    <Button
+      text="Compartir texto"
+      class="-outline m-b-20"
+      (tap)="compartirTexto()"
+    ></Button>
+
+    <!-- Cámara + Compartir imagen (Puntos 4, 5 y 6) -->
+    <Label text="Foto con la cámara" class="h3 font-weight-bold m-b-8"></Label>
+    <Button
+      text="Tomar foto"
+      class="-primary m-b-12"
+      (tap)="tomarFoto()"
+    ></Button>
+
+    <Image
+      *ngIf="imagenCapturada"
+      [src]="imagenCapturada"
+      stretch="aspectFit"
+      height="300"
+      class="m-b-12"
+    ></Image>
+
+    <Label
+      *ngIf="!imagenCapturada"
+      text="Aún no has tomado ninguna foto."
+      class="text-muted text-center p-16 m-b-12"
+      backgroundColor="#f3f4f6"
+      borderRadius="8"
+    ></Label>
+
+    <Button
+      text="Compartir foto"
+      class="-primary"
+      [isEnabled]="!!imagenCapturada"
+      (tap)="compartirImagen()"
+    ></Button>
+  </StackLayout>
+</ScrollView>

@@ -14,6 +14,9 @@ Aplicación móvil construida con **NativeScript + Angular** para administrar ga
 - Comparación de seis meses y gastos por categoría.
 - Exportación de datos a CSV para compartir o abrir en una hoja de cálculo.
 - Navegación mediante `RadSideDrawer`.
+- **Cámara y compartir (`@nativescript/camera` + `@nativescript/social-share`):** captura de fotografías, vista previa, compartir texto y compartir la imagen tomada.
+- **Mapas (`@nativescript/google-maps`):** visualización de mapa interactivo con marcador (pin) de ubicación.
+- **Estado con Redux:** reducer puro (`gastos.reducer.ts`) para gestionar operaciones de gastos (`AGREGAR_GASTO`, `ELIMINAR_GASTO`, `CAMBIAR_FRECUENCIA_GASTO`).
 
 ## Tecnologías
 
@@ -22,6 +25,10 @@ Aplicación móvil construida con **NativeScript + Angular** para administrar ga
 - TypeScript 6
 - RxJS 7
 - NativeScript UI SideDrawer
+- `@nativescript/camera`
+- `@nativescript/social-share`
+- `@nativescript/google-maps`
+- Jasmine, Karma y `karma-junit-reporter`
 - Android y iOS
 
 ## Requisitos previos
@@ -30,31 +37,9 @@ Aplicación móvil construida con **NativeScript + Angular** para administrar ga
 - NativeScript CLI (`npm install -g nativescript`).
 - Android Studio y SDK 36 para Android.
 - Xcode 27 o superior para iOS.
+- API Key propia de Google Maps configurada en `App_Resources/Android/src/main/AndroidManifest.xml`.
 
 ## Instalación
 
 ```bash
 npm install
-```
-
-## Ejecución
-
-Android:
-
-```bash
-ns run android
-```
-
-iOS:
-
-```bash
-ns run ios
-```
-
-## Validación
-
-```bash
-npx tsc --noEmit -p tsconfig.json
-npx ngc -p tsconfig.json --noEmit
-ns build android --no-hmr
-```
